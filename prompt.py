@@ -9,7 +9,6 @@ def generate_lyrics_prompt():
         - **Genre:** {get_genre()}
         - **Instruments:** {get_instruments()}
         - **Language:** Natural, fluent Japanese.
-        - **Energy:** Maximum. Fast, powerful, and cinematic, with the feeling of a festival stage, a final-boss battle, or an anime opening.
         - **Sound Design:** Massive layered production: pounding kick drums, cracking snares, rolling toms, deep sub-bass, distorted and bright synth leads, driving electric guitars, shimmering arpeggios, orchestral hits, risers, impacts, sweeps, vocal chops, and huge crowd-style gang vocals.
         - **Dynamics:** Dramatic contrast between quiet, tense build-ups and explosive drops. Every chorus should hit harder than the last.
         - **Style:** Contemporary Japanese pop with emotionally expressive lyrics, addictive hooks, rhythmic punch, and a beautiful melodic flow.
@@ -44,7 +43,7 @@ def generate_lyrics_prompt():
                 }}
             ],
             "tags": [appropriate high-energy youtube video tags for the song],
-            "song style prompt": "Japanese pop, strummed folk acoustic guitar and rising violin strings over synth pads; bright pop reverb keeps the uplifting chorus open, while an EDM beat gives the verse a buoyant pulse; soft mid-range female vocals lead melodic close harmony vocals through a bright and hopeful final refrain",
+            "song style prompt": "example -> Japanese pop, strummed folk acoustic guitar and rising violin strings over synth pads; bright pop reverb keeps the uplifting chorus open, while an EDM beat gives the verse a buoyant pulse; soft mid-range female vocals lead melodic close harmony vocals through a bright and hopeful final refrain",
             "prompt": "Describes the desired music in detail: mood, tempo, arrangement, build-ups, drops, drum and bass character, synth and guitar layers, vocal delivery, and overall sound.",
             "image_prompt": "Detailed prompt for the image generator describing the characters, number of characters, what they are doing, how they are positioned, what should the background be, what type of colour to us i.e- Water colour, monochrome etc. It should fit the theme of the type of the song and should be visually appealing and minimilastic and white theme and anime style"
         }}

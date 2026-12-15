@@ -7,6 +7,9 @@ from moviepy import (
     CompositeVideoClip,
     vfx
 )
+import tempfile
+import os
+from uploader import upload_video, get_authenticated_service
 
 def center_position(clip, offset_y=0, width=1920, height=1080):
     """
@@ -32,7 +35,7 @@ def sanitize_filename(title):
 
     return safe_title
     
-def primary_video_generation(lyrics, duration, width = 1920, height = 1080, fps = 24, image_background=None, audio_clip=None, title = None):
+def primary_video_generation(lyrics, duration, width = 1920, height = 1080, fps = 24, image_background=None, audio_clip=None, title = "YURIA Lyrics Video", song_desc="", song_tags = []):
     # Fonts used for this video generation.
     JP_FONT = "fonts/Noto_Sans_JP/static/NotoSansJP-Medium.ttf"
     EN_FONT = "fonts/Inter/static/Inter_18pt-Regular.ttf"
@@ -119,16 +122,36 @@ def primary_video_generation(lyrics, duration, width = 1920, height = 1080, fps 
     # final_video.preview(fps=fps)
 
     # Render to a file
-    output_filename = f"{sanitize_filename(title)}.mp4"
-    progress_logger = proglog.TqdmProgressBarLogger(
-        notebook="default",
-        print_messages=True
-    )
-    final_video.write_videofile(
-        output_filename,
-        fps=fps,
-        codec="libx264",
-        audio=True,
-        logger=progress_logger
-    )
-    print("YURIA lyrics video generated successfully!")
+    global output_path
+    with tempfile.TemporaryDirectory() as temp_dir:
+        output_filename = f"{sanitize_filename(title)}.mp4"
+        output_path = os.path.join(temp_dir, output_filename)
+        progress_logger = proglog.TqdmProgressBarLogger(
+            notebook="default",
+            print_messages=True
+        )
+        final_video.write_videofile(
+            output_path,
+            fps=fps,
+            codec="libx264",
+            audio=True,
+            logger=progress_logger
+        )
+        print("YURIA lyrics video generated successfully!")
+        # authenticate with youtube api
+        youtube = get_authenticated_service()
+        # upload the generated video
+        video_id = upload_video(
+            youtube=youtube,
+            file_path=output_path,
+            title=title,
+            description=song_desc,
+            tags=song_tags,
+            category_id="10",  # Music
+            privacy_status="private"
+        )
+        if video_id:
+            print(f"Successfully uploaded: https://www.youtube.com/watch?v={video_id}")
+            return True
+        else:
+            return

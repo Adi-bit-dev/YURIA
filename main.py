@@ -13,7 +13,6 @@ from PIL import Image
 from prompt import generate_lyrics_prompt
 from moviepy import AudioFileClip
 from video import primary_video_generation
-from uploader import upload_video, get_authenticated_service
 
 app = FastAPI()
 load_dotenv()
@@ -133,24 +132,22 @@ def callback(data: dict):
                     image_background = np.asarray(image.convert("RGB"))
 
                 # create the video
-                primary_video_generation(lyrics=lyrics, duration=duration, width=1920, height=1080, fps=24, image_background=image_background, audio_clip=audio_data, title=song_title)
-                # authenticate with youtube api
-                youtube = get_authenticated_service()
-                # upload the generated video
-                video_id = upload_video(
-                    youtube=youtube,
-                    file_path=f"{sanitize_filename(song_title)}.mp4",
+                is_successfull = primary_video_generation(
+                    lyrics=lyrics, 
+                    duration=duration, 
+                    width=1920,
+                    height=1080, 
+                    fps=24, 
+                    image_background=image_background, 
+                    audio_clip=audio_data, 
                     title=song_title,
-                    description=song_desc,
-                    tags=song_tags,
-                    category_id="10",  # Music
-                    privacy_status="private"
+                    song_desc=song_desc,
+                    song_tags=song_tags
                 )
-                if video_id:
-                    print(f"Successfully uploaded: https://www.youtube.com/watch?v={video_id}")
+                if is_successfull == True:
+                    return HTTPException(status_code=200, detail="Successfully generated the song and video.")
                 else:
-                    print("YouTube video upload failed")
-                return HTTPException(status_code=200, detail="Successfully generated the song and video.")
+                    return HTTPException(status_code=500, detail="An error occurred in youtube upload")
             else:
                 print("Failed to generate the image with Cloudflare AI. Status Code:", cloudflare_response.status_code)
                 print("Response:", cloudflare_response.json())
@@ -166,11 +163,13 @@ def callback(data: dict):
 def lyrics_formatter(lyrics: list):
     lyrics_list = []
     for lyricObj in lyrics:
-        lyricLine = f"[{float(lyricObj["starting_duration"])}] {lyricObj["text"]} [{float(lyricObj["ending_duration"])}]"
+        lyricLine = (
+            f"[{float(lyricObj['starting_duration'])}] "
+            f"{lyricObj['text']} "
+            f"[{float(lyricObj['ending_duration'])}]"
+        )
         lyrics_list.append(lyricLine)
-    # combine the lyrics
-    combined_lyrics = "\n".join(lyrics_list)
-    return combined_lyrics
+    return "\n".join(lyrics_list)
 
 def sanitize_filename(title):
     if not title:
