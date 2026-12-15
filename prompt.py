@@ -9,7 +9,6 @@ def generate_lyrics_prompt():
         - **Genre:** {get_genre()}
         - **Instruments:** {get_instruments()}
         - **Language:** Natural, fluent Japanese.
-        - **Sound Design:** Massive layered production: pounding kick drums, cracking snares, rolling toms, deep sub-bass, distorted and bright synth leads, driving electric guitars, shimmering arpeggios, orchestral hits, risers, impacts, sweeps, vocal chops, and huge crowd-style gang vocals.
         - **Dynamics:** Dramatic contrast between quiet, tense build-ups and explosive drops. Every chorus should hit harder than the last.
         - **Style:** Contemporary Japanese pop with emotionally expressive lyrics, addictive hooks, rhythmic punch, and a beautiful melodic flow.
         - **Originality:** Do not imitate existing songs, artists, copyrighted lyrics, or recognizable melodies.
@@ -19,13 +18,12 @@ def generate_lyrics_prompt():
         1. Create a unique, bold, and memorable Japanese song title.
         2. Write an engaging song description explaining its emotional atmosphere, explosive musical direction, and lyrical theme.
         3. Write complete Japanese lyrics with natural phrasing, vivid imagery, poetic expressions, and meaningful storytelling about courage, rebellion, burning passion, breaking limits, or igniting a new beginning.
-        4. Use Japanese onomatopoeia and sound words as sung hooks and chants, such as ドン, バン, ブーン, ドカーン, ズドン, バァン, ドキドキ, ゴォォ, and ビリビリ. Weave them into the chorus, pre-drop shouts, and gang-vocal moments so the lyrics themselves sound like beats and explosions.
-        6. Make the chorus explosive, emotionally powerful, instantly singable, and impossible to forget. Repeating a short hook is welcome in the chorus and chants, but keep the verses fresh.
-        7. Ensure the lyrics sound natural when sung in Japanese. Avoid awkward translations, unnatural grammar, and filler lines.
-        8. Give every lyric line an accurate starting and ending timestamp in seconds.
-        9. Timestamps must be sequential, non-overlapping, and represent a realistic song duration. Gaps between lines are allowed and encouraged for instrumental drops, build-ups, and impact moments.
-        10. Aim for a complete song lasting approximately 3–4 minutes.
-        11. Ensure that the instrumental arrangement, drops, and energy shifts match the emotional progression of the lyrics.
+        4. Make the chorus explosive, emotionally powerful, instantly singable, and impossible to forget. Repeating a short hook is welcome in the chorus and chants, but keep the verses fresh.
+        5. Ensure the lyrics sound natural when sung in Japanese. Avoid awkward translations, unnatural grammar, and filler lines.
+        6. Give every lyric line an accurate starting and ending timestamp in seconds.
+        7. Timestamps must be sequential, non-overlapping, and represent a realistic song duration. Gaps between lines are allowed and encouraged for instrumental drops, build-ups, and impact moments.
+        8. Aim for a complete song lasting approximately 3–4 minutes.
+        9. Ensure that the instrumental arrangement, drops, and energy shifts match the emotional progression of the lyrics.
 
         Output Requirements
         Return ONLY valid JSON. Do not include Markdown, explanations, or text outside the JSON object.
@@ -43,11 +41,10 @@ def generate_lyrics_prompt():
                 }}
             ],
             "tags": [appropriate high-energy youtube video tags for the song],
-            "song style prompt": "example -> Japanese pop, strummed folk acoustic guitar and rising violin strings over synth pads; bright pop reverb keeps the uplifting chorus open, while an EDM beat gives the verse a buoyant pulse; soft mid-range female vocals lead melodic close harmony vocals through a bright and hopeful final refrain",
-            "prompt": "Describes the desired music in detail: mood, tempo, arrangement, build-ups, drops, drum and bass character, synth and guitar layers, vocal delivery, and overall sound.",
-            "image_prompt": "Detailed prompt for the image generator describing the characters, number of characters, what they are doing, how they are positioned, what should the background be, what type of colour to us i.e- Water colour, monochrome etc. It should fit the theme of the type of the song and should be visually appealing and minimilastic and white theme and anime style"
+            "song style prompt": "Describe the style of the song within 1000 characters",
+            "image_prompt": "Detailed prompt for the image generator describing the characters, number of characters, what they are doing, how they are positioned, what should the background be, what type of colour to use i.e- Water colour, monochrome etc. It should fit the theme of the type of the song and should be visually appealing and minimilastic and white theme and anime style"
         }}
-
+        Do not produce tags like j-pop anthem, heavy screaming, immediate burst, overlapping voices etc.
         Strict JSON Rules
         - Return syntactically valid JSON.
         - Use double quotes for all keys and string values.

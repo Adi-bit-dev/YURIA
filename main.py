@@ -49,13 +49,11 @@ def main():
             lyrics = song_data["lyrics"]
             song_tags = song_data["tags"]
             song_style = song_data["song style prompt"]
-            prompt = song_data["prompt"]
             image_prompt = song_data["image_prompt"]
 
             # generate the song ( Send to Sunno AI )
             sunno_url = "https://apibox.erweima.ai/api/v1/generate"
             payload = json.dumps({
-                "prompt": prompt,
                 "lyrics": lyrics_formatter(lyrics=lyrics),
                 "style": song_style,
                 "title": song_title,
@@ -66,7 +64,12 @@ def main():
                 "styleWeight": 0.5,
                 "weirdnessConstraint": 0.5,
                 "callBackUrl": "https://gallon-skilled-swiftness.ngrok-free.dev/callback",
-                "customMode": True
+                "customMode": True,
+                "negativeTags": (
+                    "Rock, heavy metal, anthem rock, distorted guitars, "
+                    "aggressive drums, screaming vocals, harsh distortion, "
+                    "stadium anthems, bombastic production, heavy guitar riffs"
+                )
             })
             headers = {
                 'Authorization': f'Bearer {os.getenv("SUNO_API_KEY")}',

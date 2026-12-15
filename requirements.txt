@@ -1,0 +1,10 @@
+fastapi
+google-api-python-client
+google-auth-oauthlib
+groq
+moviepy
+numpy
+Pillow
+proglog
+python-dotenv
+requests

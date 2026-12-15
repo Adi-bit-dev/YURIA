@@ -17,8 +17,7 @@ def get_instruments():
 
 def get_genre():
     genres = [    
-        "J-POP", "Pop", "Soft Rock"
-        "Indie Pop", "Indie Rock", "R&B", "Hip-Hop", "Jazz",
+        "J-POP", "Pop", "R&B", "Hip-Hop", "Jazz",
         "Blues", "Electronic Dance Music (EDM)",
         "Synthwave", "Lo-fi", "Classical", "Folk", "Acoustic Pop"
     ]
