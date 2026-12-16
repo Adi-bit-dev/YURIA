@@ -67,8 +67,8 @@ def main():
                 "customMode": True,
                 "negativeTags": (
                     "Rock, heavy metal, anthem rock, distorted guitars, "
-                    "aggressive drums, screaming vocals, harsh distortion, "
-                    "stadium anthems, bombastic production, heavy guitar riffs"
+                    "screaming vocals, harsh distortion, "
+                    "bombastic production, heavy guitar riffs"
                 )
             })
             headers = {

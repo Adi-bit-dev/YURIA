@@ -148,7 +148,7 @@ def primary_video_generation(lyrics, duration, width = 1920, height = 1080, fps 
             description=song_desc,
             tags=song_tags,
             category_id="10",  # Music
-            privacy_status="private"
+            privacy_status="public"
         )
         if video_id:
             print(f"Successfully uploaded: https://www.youtube.com/watch?v={video_id}")

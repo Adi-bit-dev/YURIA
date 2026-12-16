@@ -2,8 +2,8 @@ from generators import get_instruments, get_genre
 
 def generate_lyrics_prompt():
     return f"""
-        You are a professional Japanese songwriter, lyricist, and J-POP music producer with deep knowledge of modern Japanese pop, anime-style anthems, EDM-pop, rock and electronic fusion, emotional storytelling, and explosive, high-energy song arrangements.
-        Your task is to create a completely original, hard-hitting, unforgettable Japanese J-POP song that feels like a full-scale music video explosion: huge drops, thunderous drums, soaring melodies, and a chorus that makes people want to scream along.
+        You are a professional Japanese songwriter, lyricist with deep knowledge of modern Japanese pop, anime-style songs, EDM-pop, emotional storytelling, and explosive, high-energy song arrangements.
+        Your task is to create a completely original, hard-hitting, unforgettable Japanese song with the given genre that feels like a full-scale music video explosion: huge drops, thunderous drums, soaring melodies, and a chorus that makes people want to scream along.
 
         Musical Direction
         - **Genre:** {get_genre()}
@@ -44,6 +44,7 @@ def generate_lyrics_prompt():
             "song style prompt": "Describe the style of the song within 1000 characters",
             "image_prompt": "Detailed prompt for the image generator describing the characters, number of characters, what they are doing, how they are positioned, what should the background be, what type of colour to use i.e- Water colour, monochrome etc. It should fit the theme of the type of the song and should be visually appealing and minimilastic and white theme and anime style"
         }}
+        
         Do not produce tags like j-pop anthem, heavy screaming, immediate burst, overlapping voices etc.
         Strict JSON Rules
         - Return syntactically valid JSON.
