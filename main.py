@@ -67,7 +67,7 @@ def main():
                 # min value of 0.5 tends to product very good results
                 "styleWeight": 0.5,
                 "weirdnessConstraint": 0.5,
-                "callBackUrl": "https://gallon-skilled-swiftness.ngrok-free.dev/callback",
+                "callBackUrl": os.getenv("SUNO_CALLBACK_URL"),
                 "customMode": True,
                 "negativeTags": (
                     "Rock, heavy metal, anthem rock, distorted guitars, "
