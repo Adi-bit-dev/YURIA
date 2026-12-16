@@ -8,3 +8,4 @@ Pillow
 proglog
 python-dotenv
 requests
+uvicorn

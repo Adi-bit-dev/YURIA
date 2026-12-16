@@ -16,8 +16,12 @@ from video import primary_video_generation
 
 app = FastAPI()
 load_dotenv()
-# get the lyrics and other data fron the groq ai api on initialization of the app
+# root request
 @app.get("/")
+def respond():
+    return HTTPException(status_code=200, detail="Server Online")
+# get the lyrics and other data fron the groq ai api on initialization of the app
+@app.get("/generate-video")
 def main():
     try:
         client = Groq(api_key=os.getenv("GROQ_API_KEY"))
