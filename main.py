@@ -115,8 +115,7 @@ def callback(data: dict):
             cloudflare_url = f"https://api.cloudflare.com/client/v4/accounts/{cloudflare_account_id}/ai/run/{cloudflare_model}"
             headers = { "Authorization": f"Bearer {cloudflare_api_key}" }
             payload = {
-                # Later add the image prompt variables instead when switching to paid models
-                "prompt": "Create a complete blank white image with only white colour",
+                "prompt": image_prompt,
                 "width": "1920",
                 "height": "1080"
             }
